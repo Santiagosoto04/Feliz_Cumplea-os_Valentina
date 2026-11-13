@@ -61,3 +61,9 @@ crearConfeti2();
 setTimeout(() => {
   animarConfeti2();
 }, 1500);
+
+// Ajustar el lienzo si cambia el tamaño de la pantalla (p. ej. al girar el celular)
+window.addEventListener("resize", () => {
+  ancho2 = canvasConfeti2.width = window.innerWidth;
+  alto2 = canvasConfeti2.height = window.innerHeight;
+});
