@@ -284,8 +284,8 @@ window.STORY = {
     etiqueta: "Para Valentina",
     lados: [
       // original: tu nota de voz tal cual · archivo: copia para celulares que no leen .opus
-      { nombre: "Lado A", original: "../recursos/mi-voz-1.opus", archivo: "../recursos/mi-voz-1.m4a" },
-      { nombre: "Lado B", original: "../recursos/mi-voz-2.opus", archivo: "../recursos/mi-voz-2.m4a" },
+      { nombre: "Lado A", original: "../recursos/mi-voz-2.opus", archivo: "../recursos/mi-voz-2.m4a" },
+      { nombre: "Lado B", original: "../recursos/mi-voz-1.opus", archivo: "../recursos/mi-voz-1.m4a" },
     ],
   },
 
