@@ -27,54 +27,87 @@ export default {
         <p class="firma ap" style="--d:${2.5 + n * 0.6}s">${A.firma}</p>
       </article>`;
 
-    // Cassette con la voz de Santiago (solo si existe el archivo)
+    // Cassette con la voz de Santiago: lado A y lado B (solo si existen los archivos)
     const sec = el.querySelector(".cassette-sec");
-    let voz = null, musicaSonaba = false;
     const V = S.voz;
-    if (V && V.archivo) {
-      fetch(encodeURI(V.archivo), { method: "HEAD" }).then((r) => {
+    let voz = null, musicaSonaba = false, lado = 0;
+    const lados = (V && V.lados) || [];
+    if (lados.length) {
+      fetch(encodeURI(lados[0].archivo), { method: "HEAD" }).then((r) => {
         if (!r.ok || !el.isConnected) return;
         sec.hidden = false;
         sec.innerHTML = `
           <p class="cassette-intro">${esc(V.texto)}</p>
-          <button class="cassette" type="button" aria-label="Escuchar un mensaje de voz">
-            <span class="cassette-etiqueta">${esc(V.etiqueta)}</span>
-            <span class="cassette-ventana">
-              <span class="carrete izq"><i></i></span>
-              <span class="cinta-cinta"></span>
-              <span class="carrete der"><i></i></span>
-            </span>
-            <span class="cassette-tornillos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="cassette-boca" aria-hidden="true"></span>
-          </button>
+          <div class="cassette-giro">
+            <button class="cassette" type="button" aria-label="Escuchar el mensaje de voz">
+              <span class="cassette-etiqueta">${esc(V.etiqueta)} · <b class="cassette-lado">${esc(lados[0].nombre)}</b></span>
+              <span class="cassette-ventana">
+                <span class="carrete izq"><i></i></span>
+                <span class="cinta-cinta"></span>
+                <span class="carrete der"><i></i></span>
+              </span>
+              <span class="cassette-tornillos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="cassette-boca" aria-hidden="true"></span>
+            </button>
+          </div>
           <div class="cassette-control">
-            <span class="cassette-play">▶</span>
+            <button class="cassette-play" type="button" aria-label="Reproducir">▶</button>
             <span class="cassette-barra"><span class="cassette-progreso"></span></span>
             <span class="cassette-tiempo">0:00</span>
-          </div>`;
-        voz = new Audio(encodeURI(V.archivo));
+          </div>
+          ${lados.length > 1 ? `<div class="cassette-lados" role="tablist">${lados.map((l, k) => `<button type="button" role="tab" data-lado="${k}" aria-selected="${k === 0}">${esc(l.nombre)}</button>`).join("")}</div>` : ""}`;
+        voz = new Audio();
         voz.preload = "metadata";
-        const caja = sec;
         const prog = sec.querySelector(".cassette-progreso");
         const tiempo = sec.querySelector(".cassette-tiempo");
         const play = sec.querySelector(".cassette-play");
+        const giro = sec.querySelector(".cassette-giro");
         const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-        const alternar = () => {
-          if (voz.paused) {
-            musicaSonaba = !ctx.musica.paused;
-            ctx.musica.pause();
-            voz.play().catch(() => {});
-          } else voz.pause();
+        const pintarDuracion = () => { if (voz.paused && !voz.currentTime && voz.duration) tiempo.textContent = mmss(voz.duration); };
+        const ponerLado = (k, voltear) => {
+          lado = k;
+          voz.src = encodeURI(lados[k].archivo);
+          prog.style.transform = "scaleX(0)";
+          sec.querySelectorAll("[data-lado]").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.lado === k)));
+          const cambiarTexto = () => { sec.querySelector(".cassette-lado").textContent = lados[k].nombre; };
+          if (voltear && !ctx.sinMovimiento) {
+            giro.animate([{ transform: "rotateY(0)" }, { transform: "rotateY(90deg)" }], { duration: 260, easing: "ease-in" }).onfinish = () => {
+              cambiarTexto();
+              giro.animate([{ transform: "rotateY(-90deg)" }, { transform: "rotateY(0)" }], { duration: 320, easing: "ease-out" });
+            };
+          } else cambiarTexto();
         };
-        sec.querySelector(".cassette").addEventListener("click", alternar);
-        sec.querySelector(".cassette-control").addEventListener("click", alternar);
-        voz.addEventListener("play", () => { caja.classList.add("sonando"); play.textContent = "❚❚"; });
-        voz.addEventListener("pause", () => { caja.classList.remove("sonando"); play.textContent = "▶"; });
+        ponerLado(0, false);
+        const reproducir = () => {
+          if (!voz.paused) return voz.pause();
+          if (!ctx.musica.paused) { musicaSonaba = true; ctx.musica.pause(); }
+          voz.play().catch(() => {});
+        };
+        sec.querySelector(".cassette").addEventListener("click", reproducir);
+        play.addEventListener("click", reproducir);
+        sec.querySelectorAll("[data-lado]").forEach((b) => b.addEventListener("click", () => {
+          const k = +b.dataset.lado;
+          if (k === lado) return;
+          const sonaba = !voz.paused;
+          ponerLado(k, true);
+          if (sonaba) voz.play().catch(() => {});
+        }));
+        voz.addEventListener("loadedmetadata", pintarDuracion);
+        voz.addEventListener("play", () => { sec.classList.add("sonando"); play.textContent = "❚❚"; play.setAttribute("aria-label", "Pausar"); });
+        voz.addEventListener("pause", () => { sec.classList.remove("sonando"); play.textContent = "▶"; play.setAttribute("aria-label", "Reproducir"); });
         voz.addEventListener("timeupdate", () => {
           prog.style.transform = `scaleX(${voz.duration ? voz.currentTime / voz.duration : 0})`;
           tiempo.textContent = mmss(voz.currentTime);
         });
-        voz.addEventListener("ended", () => { if (musicaSonaba) ctx.musica.play().catch(() => {}); });
+        voz.addEventListener("ended", () => {
+          if (lado < lados.length - 1) {
+            // se voltea el cassette y sigue el otro lado
+            setTimeout(() => { ponerLado(lado + 1, true); setTimeout(() => voz.play().catch(() => {}), 700); }, 600);
+          } else {
+            ponerLado(0, true);
+            if (musicaSonaba) { musicaSonaba = false; ctx.musica.play().catch(() => {}); }
+          }
+        });
       }).catch(() => {});
     }
     return { desmontar: () => { if (voz) { const sonaba = !voz.paused; voz.pause(); voz.src = ""; if (sonaba && musicaSonaba) ctx.musica.play().catch(() => {}); } } };

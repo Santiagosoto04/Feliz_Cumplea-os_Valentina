@@ -132,3 +132,25 @@
 .cassette-progreso { display: block; height: 100%; background: var(--rosa); transform: scaleX(0); transform-origin: 0 50%; }
 .cassette-tiempo { font-size: 14px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .carrete { animation: none; } }
+.cassette-giro { perspective: 800px; }
+.cassette-etiqueta b { font-weight: 700; }
+button.cassette-play { border: 0; cursor: pointer; flex: none; }
+.cassette-lados {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(168, 64, 95, 0.1);
+}
+.cassette-lados button {
+  min-width: 84px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--mano);
+  font-size: 20px;
+  color: var(--vino);
+  cursor: pointer;
+}
+.cassette-lados button[aria-selected="true"] { background: #fff; box-shadow: 0 3px 8px rgba(120, 40, 60, 0.15); font-weight: 700; }
+.noche .cassette-lados button[aria-selected="true"] { color: #a8405f; }

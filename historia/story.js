@@ -277,12 +277,14 @@ window.STORY = {
   },
 
   // ---------- Tu voz (cassette en "Una cosa más…") ----------
-  // ✏️ Graba un audio de 20–30 s en el celular y guárdalo como recursos/mi-voz.mp3 (o .m4a y cambia el nombre aquí).
-  // Mientras no exista el archivo, el cassette no aparece.
+  // Dos notas de voz: lado A y lado B. Al terminar el A, el cassette se voltea y sigue el B.
   voz: {
-    archivo: "../recursos/mi-voz.mp3",
-    etiqueta: "Para Valentina · lado A",
     texto: "Esto no lo podía escribir. Lo tenía que decir.",
+    etiqueta: "Para Valentina",
+    lados: [
+      { nombre: "Lado A", archivo: "../recursos/mi-voz-1.m4a" },
+      { nombre: "Lado B", archivo: "../recursos/mi-voz-2.m4a" },
+    ],
   },
 
   // ---------- Frases-estrella del capítulo de la canción (mías, no la letra) ----------
