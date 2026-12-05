@@ -13,10 +13,11 @@ window.STORY = {
   notaSecreta: "Esta foto la he mirado más veces de las que me atrevería a admitir.", // ✏️ [ESCRIBE AQUÍ] (sale al tocar 3 veces una foto)
 
   musica: {
-    archivo: "../recursos/un-millon-de-anos-luz.mp3",
+    archivo: "../recursos/patience.mp3",
+    inicio: 1.9,                                // segundos de silencio al principio que se saltan
     respaldo: "../recursos/cancion.mp3",        // suena esta mientras no exista la de arriba
-    titulo: "Un millón de años luz",
-    artista: "Soda Stereo",
+    titulo: "Patience",
+    artista: "Guns N' Roses",
   },
 
   // ---------- Textos sueltos ----------
@@ -292,7 +293,7 @@ window.STORY = {
   cancionEstrellas: [
     "Hay canciones que suenan a personas.",
     "Esta suena a ti.",
-    "Un millón de años luz… y aun así te encontré.",
+    "Hay cosas que valen la pena esperar.",
     "Cada estrella de aquí es un recuerdo.",
     "Desde lejos, siempre contigo.",
   ],

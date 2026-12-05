@@ -65,7 +65,8 @@ export default {
       const f = t / RITMO.paso - i;
       return (A.indexOf(cad[i]) * (1 - f) + A.indexOf(cad[i + 1]) * f) / 63;
     };
-    const esNuestra = () => decodeURI(m.currentSrc || m.src).includes("un-millon");
+    const archivo = S.musica.archivo.split("/").pop();
+    const esNuestra = () => decodeURI(m.currentSrc || m.src).endsWith(archivo);
     const lienzo = el.querySelector(".cielo-cancion");
     const g = lienzo.getContext("2d");
     const halo = el.querySelector(".halo");

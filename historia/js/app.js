@@ -183,6 +183,11 @@ musica.addEventListener("pause", pintarMusica);
 ctx.empezarMusica = () => {
   musica.dataset.querer = "1";
   musica.volume = 0;
+  // salta el silencio del principio (solo la primera vez)
+  if (S.musica.inicio && musica.currentTime < S.musica.inicio) {
+    const saltar = () => { try { musica.currentTime = S.musica.inicio; } catch {} };
+    musica.readyState >= 1 ? saltar() : musica.addEventListener("loadedmetadata", saltar, { once: true });
+  }
   musica.play().catch(() => {});
   // entra suave hasta el volumen completo en ~2 s
   const t0 = performance.now();
