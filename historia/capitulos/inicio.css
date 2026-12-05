@@ -1,0 +1,33 @@
+.pagina-inicio { display: grid; padding: 24px; }
+
+.inicio {
+  margin: auto;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.inicio .collar { animation: inicio-entra 1.4s var(--suave) both; }
+
+.inicio-texto {
+  margin: 0;
+  font-family: var(--mano);
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.2;
+  animation: inicio-entra 1.4s var(--suave) both 0.5s;
+}
+
+.inicio-boton { animation: inicio-entra 1.4s var(--suave) both 1.1s; }
+.inicio-gato { width: 92px; animation: inicio-entra 1.4s var(--suave) both 1.6s; }
+.inicio-pista { margin: -8px 0 0; font-size: 13px; color: var(--tinta-suave); animation: inicio-entra 1.4s var(--suave) both 2s; }
+
+@keyframes inicio-entra {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Con GSAP, la entrada la dirige la línea de tiempo */
+.inicio.con-gsap > *, .inicio.con-gsap .collar { animation: none; }

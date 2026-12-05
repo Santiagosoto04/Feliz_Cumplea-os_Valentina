@@ -1,0 +1,147 @@
+.linea {
+  position: relative;
+  list-style: none;
+  margin: 10px auto 0;
+  padding: 10px 18px 20px 46px;
+  max-width: 520px;
+}
+
+/* El hilo de la línea de tiempo */
+.linea::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 40px;
+  left: 24px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--rosa-linea) 0 8px, transparent 8px 14px);
+}
+
+.linea-mes {
+  position: relative;
+  margin: 26px 0 14px -40px;
+}
+
+.linea-mes span {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--vino);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.linea-item { position: relative; margin: 0 0 34px; }
+
+.linea-punto {
+  position: absolute;
+  top: 6px;
+  left: -29px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--esmeralda);
+  box-shadow: 0 0 0 4px rgba(20, 162, 108, 0.18), 0 0 12px rgba(60, 220, 150, 0.7);
+}
+
+.linea-fecha {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--tinta-suave);
+}
+
+.linea-foto {
+  width: min(280px, 82%);
+  margin: 0;
+  padding: 8px 8px 10px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(80, 40, 40, 0.18);
+  transform: rotate(var(--r));
+}
+
+.linea-item.der .linea-foto { margin-left: auto; margin-right: 4%; }
+
+.linea-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  cursor: zoom-in;
+}
+
+.linea-pie {
+  margin: 12px 0 0;
+  font-family: var(--mano);
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+
+.linea-item.der .linea-pie { text-align: right; padding-right: 4%; }
+
+/* Entrada al bajar: la foto llega desde su lado */
+.linea-item.revelar { transform: translateX(-24px); }
+.linea-item.der.revelar { transform: translateX(24px); }
+.linea-item.revelar.visible { transform: none; }
+
+.linea-fin { text-align: center; padding: 10px 0 0; margin-left: -28px; }
+.linea-gato { width: 78px; margin: 0 auto; }
+.linea-fin p { margin: 6px 0 0; font-family: var(--mano); font-size: 26px; color: var(--vino); }
+
+/* Constelación */
+.cielo-c { position: relative; height: 170svh; margin: 0 0 10px; }
+
+.cielo-c-fijo {
+  position: sticky;
+  top: calc(var(--alto-barra) + 20px);
+  margin: 0 14px;
+  padding: 22px 12px 18px;
+  border-radius: 20px;
+  background: radial-gradient(120% 90% at 50% 0%, #2c2547, #120f22 75%);
+  box-shadow: 0 16px 40px rgba(20, 10, 40, 0.35);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cielo-c-texto { margin: 0 0 6px; font-family: var(--mano); font-size: 26px; line-height: 1.15; color: #ffe9ef; }
+.cielo-c-texto span { font-size: 20px; color: rgba(255, 233, 239, 0.65); }
+.cielo-c-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.estrella-fondo { fill: #fff; opacity: 0.6; }
+.c-estrellas circle { fill: #fff; filter: drop-shadow(0 0 2px #b8ffe0); }
+.c-lineas line { stroke: rgba(184, 255, 224, 0.6); stroke-width: 0.7; }
+.c-corazon { fill: #ff8fab; filter: drop-shadow(0 0 4px rgba(255, 143, 171, 0.9)); }
+
+/* Sin animación: ya formada */
+@media (prefers-reduced-motion: reduce) { .cielo-c { height: auto; } .cielo-c-fijo { position: relative; top: 0; } }
+
+/* Primer mensaje */
+.chat { padding: 4px 0 0; }
+.chat-burbuja {
+  display: inline-flex;
+  gap: 6px;
+  padding: 14px 18px;
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(80, 40, 40, 0.15);
+}
+.chat-burbuja i { width: 9px; height: 9px; border-radius: 50%; background: var(--rosa-linea); animation: escribiendo 1.2s ease-in-out infinite; }
+.chat-burbuja i:nth-child(2) { animation-delay: 0.15s; }
+.chat-burbuja i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes escribiendo { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+/* El cine en la línea de tiempo */
+.linea-cine .linea-fecha { text-align: right; padding-right: 4%; }
+.boleto-mini {
+  display: flex;
+  width: max-content;
+  margin: 2px 4% 0 auto;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 6px 10px rgba(80, 40, 40, 0.18));
+}
+.bm-cuerpo { padding: 12px 16px; background: #ffe0e8; border-radius: 8px 0 0 8px; font-size: 13px; letter-spacing: 0.18em; font-weight: 700; color: var(--vino); }
+.bm-talon { display: grid; place-items: center; width: 34px; background: #ffe0e8; border-left: 2px dashed rgba(168, 64, 95, 0.35); border-radius: 0 8px 8px 0; color: var(--rosa); }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff6ea" />
+    <title>Nuestra historia</title>
+    <meta name="description" content="Un cuento para ti 💚" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://santiagosoto04.github.io/Feliz_Cumplea-os_Valentina/historia/" />
+    <meta property="og:title" content="Nuestra historia" />
+    <meta property="og:description" content="Un cuento para ti 💚 (con sonido 🎧)" />
+    <meta property="og:image" content="https://santiagosoto04.github.io/Feliz_Cumplea-os_Valentina/historia/fotos/vista-previa.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../recursos/torta.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Pacifico&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/base.css" />
+  </head>
+  <body>
+    <!-- Pantalla de carga -->
+    <div class="carga" id="carga" role="status">
+      <div class="carga-escena" aria-hidden="true">
+        <div class="carga-gema"></div>
+        <div class="carga-gato"></div>
+      </div>
+      <p class="carga-texto"></p>
+    </div>
+
+    <!-- Las páginas del cuento se montan aquí -->
+    <main class="escenario" id="escenario"></main>
+
+    <!-- Capa para transiciones -->
+    <div class="capa-transicion" id="capaTransicion" aria-hidden="true"></div>
+
+    <!-- Barra superior -->
+    <header class="barra" id="barra">
+      <button class="barra-boton" id="botonIndice" type="button" aria-label="Abrir el índice" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="barra-titulo" id="barraTitulo"></p>
+      <button class="barra-boton" id="botonLapiz" type="button" aria-label="Silenciar el sonido del lápiz" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a1.8 1.8 0 012.6 0l.8.8a1.8 1.8 0 010 2.6L8.6 18.8z M14.6 6l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="tachado" d="M3 3l18 18" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <button class="barra-boton" id="botonMusica" type="button" aria-label="Pausar música" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="tachado" d="M3 3l18 18" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </header>
+
+    <!-- Anterior / Siguiente -->
+    <nav class="pasar" id="pasar" aria-label="Pasar de capítulo">
+      <button class="pasar-boton" id="anterior" type="button">‹ <span>Anterior</span></button>
+      <span class="pasar-numero" id="pasarNumero"></span>
+      <button class="pasar-boton pasar-siguiente" id="siguiente" type="button"><span>Siguiente</span> ›</button>
+    </nav>
+
+    <!-- Índice tipo libro -->
+    <div class="indice" id="indice" aria-hidden="true">
+      <div class="indice-fondo" data-cerrar-indice></div>
+      <aside class="indice-libro" role="dialog" aria-modal="true" aria-labelledby="indiceTitulo">
+        <button class="indice-cerrar" type="button" aria-label="Cerrar el índice" data-cerrar-indice>×</button>
+        <h2 id="indiceTitulo">Índice</h2>
+        <ol class="indice-lista" id="indiceLista"></ol>
+        <button class="indice-noche" id="botonNoche" type="button" aria-pressed="false"></button>
+      </aside>
+    </div>
+
+    <!-- Frase de la carta entre capítulos -->
+    <div class="interludio" id="interludio" role="dialog" aria-modal="true" aria-label="Una frase de la carta">
+      <div class="interludio-papel">
+        <div class="interludio-gato"></div>
+        <p class="interludio-frase"><span class="interludio-texto" aria-hidden="true"></span><span class="interludio-cursor" aria-hidden="true"></span></p>
+        <div class="interludio-sello"></div>
+        <p class="interludio-pista">toca para seguir</p>
+      </div>
+    </div>
+
+    <!-- Visor de fotos -->
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto" aria-hidden="true">
+      <button class="visor-cerrar" type="button" aria-label="Cerrar" data-visor="cerrar">×</button>
+      <button class="visor-flecha izq" type="button" aria-label="Foto anterior" data-visor="prev">‹</button>
+      <figure class="visor-figura">
+        <div class="visor-pista" id="visorPista"></div>
+        <figcaption class="visor-pie" id="visorPie"></figcaption>
+      </figure>
+      <button class="visor-flecha der" type="button" aria-label="Foto siguiente" data-visor="next">›</button>
+      <p class="visor-contador" id="visorContador"></p>
+    </div>
+
+    <!-- Nota secreta (tocar 3 veces una foto) -->
+    <div class="nota-secreta" id="notaSecreta" role="dialog" aria-modal="true" aria-label="Nota secreta">
+      <div class="nota-papel">
+        <p class="nota-titulo">Nota secreta</p>
+        <p class="nota-texto" id="notaTexto"></p>
+        <button class="nota-cerrar" type="button">Guardar el secreto</button>
+      </div>
+    </div>
+
+    <audio id="musica" loop preload="none"></audio>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="story.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

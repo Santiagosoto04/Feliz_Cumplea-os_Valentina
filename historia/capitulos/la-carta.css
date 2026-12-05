@@ -1,0 +1,143 @@
+.sobre-zona { display: flex; flex-direction: column; align-items: center; padding: 36px 16px 10px; }
+.leyendo .sobre-zona { display: none; }
+
+.sobre {
+  position: relative;
+  width: 280px;
+  height: 184px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  animation: flotar 3.2s ease-in-out infinite;
+}
+
+.rota .sobre { animation: none; }
+
+@keyframes flotar { 50% { transform: translateY(-8px) rotate(1deg); } }
+
+.sobre > span { position: absolute; display: block; }
+.sobre-fondo { inset: 0; border-radius: 6px; background: #ead3b8; box-shadow: 0 16px 34px rgba(80, 40, 40, 0.25); }
+
+.sobre-papel {
+  left: 14px;
+  right: 14px;
+  top: 10px;
+  height: 160px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(to bottom, transparent 0 18px, rgba(229, 138, 163, 0.25) 18px 19px), #fffdf6;
+  transition: transform 1.1s var(--suave) 0.5s;
+}
+
+.sobre-frente {
+  inset: 0;
+  z-index: 2;
+  border-radius: 6px;
+  background: linear-gradient(170deg, #f6e4cd, #ecd3b6);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+
+.sobre-solapa {
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  height: 112px;
+  background: linear-gradient(180deg, #f3dcc0, #e3c19e);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.7s ease, z-index 0s linear 0.35s;
+}
+
+.abierta .sobre-solapa { transform: rotateX(180deg); z-index: 0; }
+.abierta .sobre-papel { transform: translateY(-110px); }
+
+/* Sello de cera */
+.sello { left: 50%; top: 84px; z-index: 4; width: 62px; height: 62px; margin-left: -31px; }
+.sello-mitad { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(0.3, 0, 0.3, 1), opacity 0.7s ease; }
+.sello-mitad.izq { clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 55%, 46% 100%, 0 100%); }
+.sello-mitad.der { clip-path: polygon(52% 0, 100% 0, 100% 100%, 46% 100%, 56% 55%, 44% 30%); }
+
+.sello-cera {
+  position: absolute;
+  inset: 0;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #d6566f, #a32a45 55%, #7a1a31);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.08), inset 0 -4px 8px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(80, 20, 30, 0.35);
+}
+
+.sello-gema { position: absolute; left: 50%; top: 50%; width: 22px; height: 29px; margin: -14.5px 0 0 -11px; transition: transform 0.7s ease, opacity 0.5s ease; }
+
+.rota .sello-mitad.izq { transform: translate(-60px, 40px) rotate(-50deg); opacity: 0; }
+.rota .sello-mitad.der { transform: translate(60px, 50px) rotate(40deg); opacity: 0; }
+.rota .sello-gema { transform: translateY(-40px) scale(1.6); opacity: 0; }
+
+.sobre-para { margin: 24px 0 0; font-family: var(--mano); font-size: 32px; color: var(--vino); }
+.sobre-pista { margin: 2px 0 0; font-size: 13px; letter-spacing: 0.1em; color: var(--tinta-suave); animation: pista 1.8s ease-in-out infinite; }
+.rota .sobre-para, .rota .sobre-pista { opacity: 0; transition: opacity 0.3s; animation: none; }
+@keyframes pista { 50% { opacity: 0.4; } }
+
+/* La carta, que se despliega */
+.carta {
+  display: none;
+  position: relative;
+  width: min(480px, calc(100% - 24px));
+  margin: 10px auto 0;
+  padding: 58px 30px 24px;
+  border-radius: 3px;
+  background: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.95), transparent 50%), linear-gradient(175deg, #fffdf6, #f7e9d4);
+  box-shadow: 0 20px 50px rgba(80, 40, 40, 0.22);
+  transform-origin: top center;
+}
+
+.leyendo .carta { display: block; animation: desplegar 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes desplegar {
+  0% { opacity: 0; transform: perspective(1200px) rotateX(-75deg) scaleY(0.35); }
+  60% { opacity: 1; }
+  100% { transform: none; }
+}
+
+.carta-pliegue { position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(160, 110, 80, 0.18), transparent); }
+.p1 { top: 33%; }
+.p2 { top: 66%; }
+
+.carta-flor { position: absolute; width: 54px; height: 54px; pointer-events: none; }
+.carta-flor .flor { width: 100%; height: 100%; }
+.ai { top: 6px; left: 6px; transform: rotate(180deg) scaleX(-1); }
+.ad { top: 6px; right: 6px; transform: rotate(180deg); }
+.bi { bottom: 6px; left: 6px; }
+.bd { bottom: 6px; right: 6px; transform: scaleX(-1); }
+
+.carta-texto p {
+  margin: 0 0 14px;
+  font-family: var(--mano);
+  font-size: 23px;
+  line-height: 1.36;
+  opacity: 0;
+}
+
+.leyendo .carta-texto p { animation: linea 0.9s ease forwards var(--d); }
+@keyframes linea { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.carta-texto .c-saludo { font-size: 31px; font-weight: 700; }
+.carta-texto .c-despedida { margin: 22px 0 0; text-align: right; }
+.carta-texto .c-firma { font-size: 34px; font-weight: 700; text-align: right; color: var(--vino); }
+
+.carta-pie { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 8px 0 24px; }
+.carta-gato { width: 80px; }
+.carta-gema { width: 26px; height: 34px; margin-bottom: 10px; }
+
+/* Grieta y migas del sello */
+.sello-grieta { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.sello-grieta path { fill: none; stroke: #4a0f1e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; }
+.miga { position: absolute; left: 50%; top: 50%; width: 6px; height: 5px; margin: -3px; border-radius: 40%; background: #a32a45; }
+
+/* Con GSAP, la secuencia la dirige la línea de tiempo */
+.con-gsap.rota .sello-mitad, .con-gsap.rota .sello-gema { transition: none; }
+.con-gsap .sobre-solapa, .con-gsap .sobre-papel { transition: none; }
+.con-gsap.leyendo .carta { animation: none; }
+.con-gsap.leyendo .carta-texto p { animation: none; }
+.leyendo .sobre-zona { display: none; }
+.con-gsap.rota .sello-mitad.izq, .con-gsap.rota .sello-mitad.der, .con-gsap.rota .sello-gema { transform: none; opacity: 1; }

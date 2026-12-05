@@ -1,0 +1,249 @@
+.doctora { position: relative; width: min(230px, 60vw); margin: 10px auto 6px; }
+.bata { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+
+.bata-trazo path { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+.doctora.visible .bata-trazo path { animation: trazar 2.2s ease-in-out forwards, rellenar 1s ease forwards 1.8s; }
+.bata-detalle { opacity: 0; }
+.doctora.visible .bata-detalle { animation: aparecer 1s ease forwards 2.2s; }
+
+.bata-luz {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(124, 240, 191, 0.25) 45%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.doctora.visible .bata-luz { animation: iluminar 2.5s ease forwards 2.4s; }
+
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+@keyframes rellenar { to { fill-opacity: 1; } }
+@keyframes aparecer { to { opacity: 1; } }
+@keyframes iluminar { 50% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0.55; transform: scale(1); } }
+
+.monitor {
+  position: relative;
+  width: min(360px, calc(100% - 32px));
+  margin: 14px auto 0;
+  padding: 12px 10px 26px;
+  border-radius: 14px;
+  background: #13201b;
+  box-shadow: inset 0 0 24px rgba(20, 162, 108, 0.25), 0 10px 24px rgba(20, 40, 30, 0.25);
+}
+
+.ecg { display: block; width: 100%; height: auto; overflow: visible; }
+.ecg-guia { stroke: rgba(124, 240, 191, 0.12); stroke-width: 1; }
+
+.ecg-linea {
+  fill: none;
+  stroke: #7cf0bf;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px rgba(124, 240, 191, 0.8));
+}
+
+.monitor.visible .ecg-linea { animation: trazar 3.2s cubic-bezier(0.5, 0, 0.5, 1) forwards 0.3s; }
+
+.ecg-corazon { fill: #ff5c7a; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.monitor.latiendo .ecg-corazon { animation: latido 1.1s ease-in-out infinite; }
+.monitor.latiendo .ecg-linea { stroke: #ffb3c4; transition: stroke 0.6s; }
+
+@keyframes latido {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  15% { opacity: 1; transform: scale(1.14); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+}
+
+.monitor-bpm {
+  position: absolute;
+  right: 14px;
+  bottom: 6px;
+  font-size: 12px;
+  color: #7cf0bf;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitor-bpm b { font-size: 15px; }
+.monitor.latiendo .monitor-bpm { color: #ffb3c4; }
+
+.doctora-texto {
+  max-width: 360px;
+  margin: 22px auto 0;
+  padding: 0 22px;
+  text-align: center;
+  font-family: var(--mano);
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+/* Con GSAP, la secuencia la dirige la línea de tiempo */
+.con-gsap .doctora.visible .bata-trazo path, .con-gsap .doctora.visible .bata-detalle, .con-gsap .doctora.visible .bata-luz,
+.con-gsap .monitor.visible .ecg-linea { animation: none; }
+.con-gsap .revelar { transition: none; transform: none; opacity: 1; }
+
+/* ---------- Carta para el día del grado ---------- */
+.capsula-sec { padding: 40px 0 50px; }
+.capsula-titulo {
+  margin: 0 0 22px;
+  text-align: center;
+  font-family: var(--mano);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--vino);
+}
+.capsula { display: grid; justify-items: center; gap: 14px; padding: 0 16px; }
+
+.capsula-sobre {
+  position: relative;
+  width: min(320px, 100%);
+  aspect-ratio: 16 / 10.5;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  transition: margin-top 0.9s var(--suave);
+}
+.capsula-fondo, .capsula-frente, .capsula-solapa { position: absolute; inset: 0; border-radius: 8px; }
+.capsula-fondo { background: #c9a77b; box-shadow: 0 16px 30px rgba(80, 50, 30, 0.25); }
+
+/* el frente con forma de V (papel kraft) */
+.capsula-frente {
+  z-index: 3;
+  background:
+    linear-gradient(to top right, #e0c49b 49.6%, transparent 50%) left bottom / 50.4% 100% no-repeat,
+    linear-gradient(to top left, #dbbd92 49.6%, transparent 50%) right bottom / 50.4% 100% no-repeat,
+    linear-gradient(to bottom, transparent 30%, #d6b688 30%);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.capsula-letrero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  padding: 0 18px;
+  font-family: var(--mano);
+  font-size: 21px;
+  line-height: 1.05;
+  color: #6b4426;
+}
+.capsula-solapa {
+  z-index: 4;
+  height: 58%;
+  background: linear-gradient(180deg, #e6cca4, #d9b98c);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: transform 0.8s var(--suave) 0.5s, z-index 0s 0.9s;
+}
+.capsula-cuerda {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #b5523b 0 6px, #e9d7b5 6px 9px);
+  transition: opacity 0.4s, transform 0.6s var(--suave);
+}
+.capsula-cierre {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 52%;
+  width: 46px;
+  transform: translate(-50%, -62%);
+  transition: transform 0.7s var(--suave) 0.2s, opacity 0.5s 0.4s;
+}
+.candado { display: block; width: 100%; }
+.candado-arco { transition: transform 0.4s var(--suave); transform-origin: 29px 22px; }
+.capsula-gema { position: absolute; right: -12px; bottom: -6px; width: 20px; }
+.capsula-gema .gema { width: 100%; height: auto; }
+
+.capsula-hoja {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  height: 88%;
+  border-radius: 4px;
+  background: #fffdf7;
+  transition: transform 1s var(--suave) 1.1s;
+}
+.capsula-carta { display: block; padding: 14px 16px; text-align: left; opacity: 0; transition: opacity 0.4s 1.2s; }
+.abierta .capsula-carta { opacity: 1; }
+.capsula-p.saludo { font-family: var(--mano); font-size: 22px; font-weight: 700; color: var(--vino); }
+.capsula-renglones {
+  display: block;
+  height: 60px;
+  margin-top: 6px;
+  background: repeating-linear-gradient(180deg, transparent 0 13px, rgba(168, 64, 95, 0.18) 13px 14px);
+}
+
+.capsula-leida {
+  display: none;
+  width: min(360px, 100%);
+  margin-top: -8px;
+  padding: 26px 24px 24px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 29px, rgba(168, 64, 95, 0.1) 29px 30px) 0 18px,
+    #fffdf7;
+  box-shadow: 0 14px 30px rgba(80, 50, 30, 0.16);
+  font-family: var(--mano);
+  font-size: 22px;
+  line-height: 1.25;
+}
+.capsula-leida p { margin: 0 0 12px; opacity: 0; animation: aparece-p 0.8s var(--suave) var(--d) forwards; }
+.capsula-leida .saludo { font-size: 28px; font-weight: 700; color: var(--vino); }
+.capsula-leida .capsula-firma { margin: 4px 0 0; text-align: right; font-size: 28px; color: var(--vino); }
+@keyframes aparece-p { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---- abierta ---- */
+.abierta .candado-arco { transform: translateY(-5px) rotate(28deg); }
+.abierta .capsula-cierre { transform: translate(-50%, 40px) rotate(14deg); opacity: 0; }
+.abierta .capsula-cuerda { opacity: 0; transform: scaleX(1.3); }
+.abierta .capsula-solapa { transform: rotateX(180deg); z-index: 1; }
+.abierta .capsula-sobre { margin-top: 130px; cursor: default; }
+.abierta .capsula-hoja { transform: translateY(-62%); }
+.abierta .capsula-leida { display: block; }
+.sin-anim *, .sin-anim .capsula-leida p { transition: none !important; animation: none !important; opacity: 1; }
+
+.capsula-reloj {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  color: var(--tinta);
+}
+.capsula-reloj b { color: var(--esmeralda); font-size: 18px; }
+.abierta .capsula-reloj { display: none; }
+
+.capsula-pregunta {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(80, 40, 40, 0.12);
+  animation: sube 0.4s var(--suave);
+}
+.capsula-pregunta p { margin: 0; font-family: var(--mano); font-size: 26px; color: var(--vino); }
+.capsula-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.capsula-botones .boton-rosa { font-size: 16px; padding: 8px 18px; min-height: 44px; }
+.capsula-espera {
+  max-width: 300px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--mano);
+  font-size: 22px;
+  color: var(--tinta-suave);
+}
+@keyframes sube { from { opacity: 0; transform: translateY(10px); } }

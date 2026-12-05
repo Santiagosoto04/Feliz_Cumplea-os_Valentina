@@ -1,0 +1,104 @@
+.pagina-pelicula {
+  background: radial-gradient(120% 80% at 50% 0%, #3a2328, #170d10 70%);
+  color: #f7e6ea;
+}
+
+.pagina-pelicula .cabecera h1 { color: #ffd3dd; }
+.pagina-pelicula .cabecera-numero,
+.pagina-pelicula .cabecera-intro { color: rgba(255, 230, 236, 0.7); }
+
+.cine { padding: 20px 0 10px; text-align: center; }
+
+.cine-claqueta {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 230, 236, 0.55);
+}
+
+.tira {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 22px 0;
+  overflow: hidden;
+  background: #0d0809;
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.tira.b { transform: rotate(1.5deg) scale(1.04); }
+
+/* Perforaciones de la película */
+.tira::before, .tira::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: radial-gradient(ellipse at center, #f3e2d0 0 3.5px, transparent 4px) 0 0 / 22px 10px repeat-x;
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.tira::before { top: 6px; }
+.tira::after { bottom: 6px; }
+
+.tira-pista {
+  display: flex;
+  width: max-content;
+  animation: rodar calc(var(--n) * 3.2s) linear infinite;
+}
+
+.tira.b .tira-pista { animation-direction: reverse; }
+.tira-copia { display: flex; }
+.pausada .tira-pista { animation-play-state: paused; }
+
+@keyframes rodar { to { transform: translateX(-50%); } }
+
+.cuadro {
+  flex: 0 0 auto;
+  width: 150px;
+  margin: 0 5px;
+}
+
+.cuadro img {
+  display: block;
+  width: 150px;
+  height: 190px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 2px;
+  filter: saturate(1.05) contrast(1.03);
+  cursor: zoom-in;
+}
+
+.cuadro figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 2px 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #e9b44c;
+  font-variant-numeric: tabular-nums;
+}
+
+.cine-pausa {
+  margin-top: 6px;
+  border-color: rgba(255, 211, 221, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffd3dd;
+}
+
+body[data-ruta="pelicula"] .barra,
+body[data-ruta="pelicula"] .pasar { background: linear-gradient(to bottom, rgba(23, 13, 16, 0.92) 55%, rgba(23, 13, 16, 0)); }
+body[data-ruta="pelicula"] .pasar { background: linear-gradient(to top, rgba(23, 13, 16, 0.92) 55%, rgba(23, 13, 16, 0)); }
+body[data-ruta="pelicula"] .barra-titulo,
+body[data-ruta="pelicula"] .pasar-numero { color: rgba(255, 230, 236, 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tira-pista { animation: none; }
+  .tira { overflow-x: auto; }
+}

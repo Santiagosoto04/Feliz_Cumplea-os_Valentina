@@ -1,0 +1,134 @@
+.pagina-una-cosa-mas { background: radial-gradient(120% 70% at 50% 0%, #fff4f7, #ffdfe8); }
+
+.confesion { width: min(470px, 100%); margin: 0 auto; padding: 14px 22px 10px; text-align: center; }
+.polas { display: flex; justify-content: center; margin: 6px 0 18px; }
+
+.pola-c {
+  width: 31%;
+  margin: 0 -6px;
+  padding: 6px 6px 4px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(80, 40, 40, 0.22);
+  transform: rotate(var(--r));
+  animation: cae-c 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) both var(--d);
+}
+
+.pola-c:nth-child(2) { z-index: 1; margin-top: -8px; }
+.pola-c img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; cursor: zoom-in; }
+.pola-c figcaption { padding: 4px 0; font-family: var(--mano); font-size: 17px; }
+
+@keyframes cae-c { from { opacity: 0; transform: translateY(-36px) rotate(calc(var(--r) * 3)); } }
+
+.confesion h1 { margin: 4px 0 12px; font-family: var(--mano); font-size: clamp(46px, 12vw, 60px); color: var(--vino); }
+
+.confesion p.ap { margin: 0 0 14px; font-size: 17px; line-height: 1.68; text-align: left; }
+.ap { opacity: 0; animation: ap 0.9s ease forwards var(--d); }
+@keyframes ap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.confesion .resaltado { color: var(--vino); font-style: italic; }
+.confesion p.te-quiero { margin: 20px 0; text-align: center; font-family: var(--alegre); font-size: 32px; color: var(--rosa); }
+.escribir { margin: 0 auto; }
+.conf-gema { width: 30px; height: 39px; margin: 24px auto 4px; }
+.confesion p.firma { text-align: right; font-style: italic; color: var(--tinta-suave); }
+
+/* ---------- Cassette con la voz ---------- */
+.cassette-sec { display: grid; justify-items: center; gap: 10px; margin: 26px 0 30px; }
+.cassette-intro { margin: 0; font-family: var(--mano); font-size: 24px; color: var(--vino); text-align: center; }
+.cassette {
+  position: relative;
+  width: min(290px, 86vw);
+  aspect-ratio: 1.6;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #ff8fa6, #e8607e);
+  box-shadow: 0 14px 28px rgba(120, 30, 60, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+.cassette-etiqueta {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 7%;
+  height: 58%;
+  padding-top: 5px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(180deg, #fffaf0 0 14px, #ffe3ea 14px 15px);
+  font-family: var(--mano);
+  font-size: 19px;
+  color: var(--vino);
+  text-align: center;
+}
+.cassette-ventana {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 30%;
+  height: 26%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-radius: 999px;
+  background: #2a1d22;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.cinta-cinta { position: absolute; left: 24%; right: 24%; bottom: 22%; height: 3px; background: #6b4a3a; }
+.carrete {
+  position: relative;
+  width: 30px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #6b4a3a 19% 62%, #8a6450 63%);
+  animation: carrete 1.8s linear infinite paused;
+}
+.carrete i {
+  position: absolute;
+  inset: 34%;
+  background: conic-gradient(#fff 0 10%, transparent 10% 33%, #fff 33% 43%, transparent 43% 66%, #fff 66% 76%, transparent 76%);
+  border-radius: 50%;
+}
+.sonando .carrete { animation-play-state: running; }
+@keyframes carrete { to { transform: rotate(360deg); } }
+.cassette-tornillos i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 30%, #c24a66 40%);
+}
+.cassette-tornillos i:nth-child(1) { left: 3%; top: 4%; }
+.cassette-tornillos i:nth-child(2) { right: 3%; top: 4%; }
+.cassette-tornillos i:nth-child(3) { left: 3%; bottom: 5%; }
+.cassette-tornillos i:nth-child(4) { right: 3%; bottom: 5%; }
+.cassette-boca {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 20%;
+  background: rgba(0, 0, 0, 0.14);
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  border-radius: 4px 4px 0 0;
+}
+.cassette-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(290px, 86vw);
+  cursor: pointer;
+}
+.cassette-play {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: #fff;
+  font-size: 15px;
+}
+.cassette-barra { flex: 1; height: 5px; border-radius: 3px; background: rgba(168, 64, 95, 0.18); overflow: hidden; }
+.cassette-progreso { display: block; height: 100%; background: var(--rosa); transform: scaleX(0); transform-origin: 0 50%; }
+.cassette-tiempo { font-size: 14px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .carrete { animation: none; } }
