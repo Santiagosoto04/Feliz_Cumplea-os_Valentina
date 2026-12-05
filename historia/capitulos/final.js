@@ -43,7 +43,7 @@ export default {
       <section class="final-abajo">
         ${f ? `<figure class="final-foto">${foto(f, { sizes: "(max-width: 600px) 70vw, 320px" })}</figure>` : ""}
         <button class="boton-rosa final-juego" type="button">${esc(S.juego.boton)}</button>
-        <a class="boton-suave" href="../index.html">${esc(T.enlaceCumple)}</a>
+        <a class="boton-suave" href="../cumpleanos/">${esc(T.enlaceCumple)}</a>
         <button class="boton-suave final-volver" type="button">Volver a empezar</button>
       </section>`;
 

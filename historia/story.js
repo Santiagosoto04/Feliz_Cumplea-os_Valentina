@@ -13,9 +13,8 @@ window.STORY = {
   notaSecreta: "Esta foto la he mirado más veces de las que me atrevería a admitir.", // ✏️ [ESCRIBE AQUÍ] (sale al tocar 3 veces una foto)
 
   musica: {
-    archivo: "../recursos/patience.mp3",
+    archivo: "audio/patience.mp3",
     inicio: 1.9,                                // segundos de silencio al principio que se saltan
-    respaldo: "../recursos/cancion.mp3",        // suena esta mientras no exista la de arriba
     titulo: "Patience",
     artista: "Guns N' Roses",
   },
@@ -284,8 +283,8 @@ window.STORY = {
     etiqueta: "Para Valentina",
     lados: [
       // original: tu nota de voz tal cual · archivo: copia para celulares que no leen .opus
-      { nombre: "Lado A", original: "../recursos/mi-voz-2.opus", archivo: "../recursos/mi-voz-2.m4a" },
-      { nombre: "Lado B", original: "../recursos/mi-voz-1.opus", archivo: "../recursos/mi-voz-1.m4a" },
+      { nombre: "Lado A", original: "audio/mi-voz-2.opus", archivo: "audio/mi-voz-2.m4a" },
+      { nombre: "Lado B", original: "audio/mi-voz-1.opus", archivo: "audio/mi-voz-1.m4a" },
     ],
   },
 
