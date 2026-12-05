@@ -282,8 +282,9 @@ window.STORY = {
     texto: "Esto no lo podía escribir. Lo tenía que decir.",
     etiqueta: "Para Valentina",
     lados: [
-      { nombre: "Lado A", archivo: "../recursos/mi-voz-1.m4a" },
-      { nombre: "Lado B", archivo: "../recursos/mi-voz-2.m4a" },
+      // original: tu nota de voz tal cual · archivo: copia para celulares que no leen .opus
+      { nombre: "Lado A", original: "../recursos/mi-voz-1.opus", archivo: "../recursos/mi-voz-1.m4a" },
+      { nombre: "Lado B", original: "../recursos/mi-voz-2.opus", archivo: "../recursos/mi-voz-2.m4a" },
     ],
   },
 

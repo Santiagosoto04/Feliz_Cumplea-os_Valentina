@@ -32,8 +32,11 @@ export default {
     const V = S.voz;
     let voz = null, musicaSonaba = false, lado = 0;
     const lados = (V && V.lados) || [];
+    // Si el navegador lee Opus, suena el audio original sin re-comprimir
+    const leeOpus = /probably|maybe/.test(new Audio().canPlayType('audio/ogg; codecs="opus"'));
+    const fuente = (l) => encodeURI(leeOpus && l.original ? l.original : l.archivo);
     if (lados.length) {
-      fetch(encodeURI(lados[0].archivo), { method: "HEAD" }).then((r) => {
+      fetch(fuente(lados[0]), { method: "HEAD" }).then((r) => {
         if (!r.ok || !el.isConnected) return;
         sec.hidden = false;
         sec.innerHTML = `
@@ -66,7 +69,7 @@ export default {
         const pintarDuracion = () => { if (voz.paused && !voz.currentTime && voz.duration) tiempo.textContent = mmss(voz.duration); };
         const ponerLado = (k, voltear) => {
           lado = k;
-          voz.src = encodeURI(lados[k].archivo);
+          voz.src = fuente(lados[k]);
           prog.style.transform = "scaleX(0)";
           sec.querySelectorAll("[data-lado]").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.lado === k)));
           const cambiarTexto = () => { sec.querySelector(".cassette-lado").textContent = lados[k].nombre; };
